@@ -18,6 +18,11 @@
        inputs.nixpkgs.follows = "nixpkgs";
      };
 
+     noctalia-greeter = {
+       url = "github:noctalia-dev/noctalia-greeter";
+       inputs.nixpkgs.follows = "nixpkgs";
+     };
+
      zen-browser = {
        url = "github:0xc000022070/zen-browser-flake";
        inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -33,6 +38,7 @@
     impermanence,
      niri,
      noctalia,
+     noctalia-greeter,
      zen-browser,
     ...
   } @ inputs: let
@@ -52,6 +58,7 @@
           impermanence.nixosModules.impermanence
           niri.nixosModules.niri
           noctalia.nixosModules.default
+          noctalia-greeter.nixosModules.default
           home-manager.nixosModules.home-manager
         ];
       };

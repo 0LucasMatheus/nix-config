@@ -2,22 +2,12 @@
   inputs,
   pkgs,
   ...
-}: let
-  sddmAstronautCustom = pkgs.runCommand "sddm-astronaut-theme-custom" {} ''
-    cp -r ${pkgs.sddm-astronaut}/share/sddm/themes/sddm-astronaut-theme $out
-    chmod -R u+w $out
-    cp ${./sddm/jake.mp4} $out/Backgrounds/jake.mp4
-    sed -i 's|^Background=.*|Background="Backgrounds/jake.mp4"|' $out/Themes/astronaut.conf
-    sed -i 's|^FormPosition=.*|FormPosition="right"|' $out/Themes/astronaut.conf
-  '';
-in {
+}: {
   environment.systemPackages = with pkgs; [
     brightnessctl
     kdePackages.breeze
-    kdePackages.dolphin
-    kdePackages.kio-admin
     kdePackages.qtsvg
-    teamviewer    
+    cloudflare-warp
   ];
 
   environment.etc."xdg/menus/applications.menu".source = "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
@@ -37,24 +27,16 @@ in {
   systemd.user.services.niri-flake-polkit.enable = false;
 
   ## inicializador de sessao
-  services.displayManager.sddm = {
+  programs.noctalia-greeter = {
     enable = true;
-    wayland = {
-      enable = true;
-      compositor = "kwin";
+    settings = {
+      session.default = "niri";
+      cursor = {
+        theme = "breeze_cursors";
+        size = 24;
+        path = "${pkgs.kdePackages.breeze}/share/icons";
+      };
     };
-    theme = "${sddmAstronautCustom}";
-    extraPackages = [pkgs.sddm-astronaut];
-    settings.Theme = {
-      CursorTheme = "breeze_cursors";
-      CursorSize = 24;
-    };
-  };
-
-  systemd.services.display-manager.environment = {
-    XCURSOR_THEME = "breeze_cursors";
-    XCURSOR_SIZE = "24";
-    XCURSOR_PATH = "/run/current-system/sw/share/icons";
   };
 
   hardware.graphics = {

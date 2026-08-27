@@ -4,7 +4,17 @@
   config,
   pkgs,
   ...
-}: {
+}: let
+  gtkBookmarks = ''
+    file://${config.home.homeDirectory}/Documents Documents
+    file://${config.home.homeDirectory}/Downloads Downloads
+    file://${config.home.homeDirectory}/Pictures Pictures
+    file://${config.home.homeDirectory}/Music Music
+    file://${config.home.homeDirectory}/Videos Videos
+    file://${config.home.homeDirectory}/Templates Templates
+    file://${config.home.homeDirectory}/Projects Projects
+  '';
+in {
   imports = [
      inputs.zen-browser.homeModules.twilight
      inputs.noctalia.homeModules.default
@@ -26,6 +36,8 @@
     enable = true;
     nix-direnv.enable = true;
   };
+
+  services.ssh-agent.enable = true;
 
   programs.zsh = import ./zsh {inherit pkgs lib;};
 
@@ -50,6 +62,15 @@
   xdg.terminal-exec = {
     enable = true;
     settings.default = ["kitty.desktop"];
+  };
+
+  xdg.desktopEntries.wl-mirror = {
+    name = "wl-mirror";
+    comment = "Espelha uma saída wayland para uma janela";
+    settings.Keywords = "Espelho;Saida;Mirror;";
+    type = "Application";
+    icon = "utilities-terminal";
+    exec = "bash -c \"wl-mirror \\$(niri msg outputs | grep '^Output' | cut -d'(' -f 2 | cut -d')' -f 1 | fuzzel --dmenu)\"";
   };
 
   gtk = {
@@ -93,12 +114,19 @@
    };
 
   home.packages = with pkgs; [
+    gimp-with-plugins
+    gifski
+    awww
+    riseup-vpn
+    chromium
+    onlyoffice-desktopeditors
     vesktop
     obs-studio
     hyprpicker
     btop
     nano
     nautilus
+    nautilus-python
     papirus-icon-theme
     imv
     mpv
@@ -124,6 +152,8 @@
     grim
     slurp
     satty
+    bruno
+    wl-mirror
   ];
 
   home.pointerCursor = {
@@ -137,11 +167,15 @@
   xdg.configFile."niri/config.kdl".source = ./niri/config.kdl;
 
   home.file.".p10k.zsh".source = ./zsh/p10k.zsh;
+  xdg.dataFile."nautilus-python/extensions/admin.py".source = ./nautilus-admin.py;
 
   xdg.userDirs = {
     enable = true;
     createDirectories = true;
   };
+
+  xdg.configFile."gtk-3.0/bookmarks".text = gtkBookmarks;
+  xdg.configFile."gtk-4.0/bookmarks".text = gtkBookmarks;
 
 
   home.stateVersion = "26.05";

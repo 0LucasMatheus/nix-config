@@ -54,10 +54,22 @@
       "/var/db/sudo"
       "/var/lib/bluetooth"
       "/etc/NetworkManager/system-connections"
+      {
+        directory = "/var/lib/noctalia-greeter";
+        user = "greeter";
+        group = "greeter";
+        mode = "0750";
+      }
     ];
     users.lunomeu = {
       directories = [
+        {
+          directory = ".ssh";
+          mode = "0700";
+        }
         ".zen"
+        ".cache/awww"
+        ".config/chromium"
         ".anydesk"
         ".config/VSCodium"
         ".config/vesktop"
@@ -65,6 +77,7 @@
         ".claude"
         ".config/nirimod"
         ".config/obs-studio"
+        ".config/bruno"
         ".local/state/noctalia"
         ".local/share/vscode-vibrancy"
         ".config/vscode-vibrancy-continued"
@@ -84,7 +97,6 @@
         ".config/niri/noctalia.kdl"
         ".local/share/applications/code-vibrancy.desktop"
         ".local/share/applications/codium.desktop"
-        ".config/dolphinrc"
         ".config/fastfetch/config.jsonc"
         ".local/share/user-places.xbel"
       ];

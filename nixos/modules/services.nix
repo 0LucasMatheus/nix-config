@@ -13,9 +13,9 @@
     wireplumber.enable = true;
   };
 
-  services.openssh.enable = false;
+  services.cloudflare-warp.enable = true;
 
-  services.teamviewer.enable = true;
+  services.openssh.enable = false;
 
   services.udisks2.enable = true;
   services.gvfs.enable = true;
