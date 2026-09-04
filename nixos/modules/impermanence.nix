@@ -28,7 +28,7 @@
         fi
       done
 
-      for i in $(find /btrfs_tmp/old_roots/ -maxdepth 1 -mtime +7 2>/dev/null); do
+      for i in $(find /btrfs_tmp/old_roots/ -maxdepth 1 -mtime +3 2>/dev/null); do
           delete_subvolume_recursively "$i"
       done
 
@@ -70,6 +70,17 @@
         ".zen"
         ".cache/awww"
         ".config/chromium"
+        ".cache/chromium"
+        {
+          # chave do "Safe Storage" do Chromium (cookies/logins cifrados);
+          # sem isso a sessao do Google e a extensao Claude caem a cada boot
+          directory = ".local/share/keyrings";
+          mode = "0700";
+        }
+        ".pki"
+        ".config/GIMP"
+        ".config/beekeeper-studio"
+        ".local/share/DBeaverData"
         ".anydesk"
         ".config/VSCodium"
         ".config/vesktop"
@@ -92,7 +103,6 @@
       ];
       files = [
         ".claude.json"
-        ".config/mimeapps.list"
         ".zsh_history"
         ".config/niri/noctalia.kdl"
         ".local/share/applications/code-vibrancy.desktop"

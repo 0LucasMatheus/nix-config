@@ -39,6 +39,18 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.efi.efiSysMountPoint = "/boot";
 
+  # Desativa o swap automatico da particao nvme0n1p2 (systemd-gpt-auto-generator);
+  # todos os filesystems ja sao declarados explicitamente.
+  boot.kernelParams = [ "systemd.gpt_auto=0" "rd.systemd.gpt_auto=0" ];
+
+  # Swapfile de 16 GiB no subvolume btrfs @persist (nocow via btrfs mkswapfile).
+  swapDevices = [
+    {
+      device = "/persist/swapfile";
+      size = 16 * 1024;
+    }
+  ];
+
   time.timeZone = "America/Sao_Paulo";
 
   networking.hostName = "nixos999";

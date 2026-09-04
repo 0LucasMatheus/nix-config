@@ -17,7 +17,6 @@ hotkey-overlay {
 // -------------------------------------------------------------------------
 environment {
     NIXOS_OZONE_WL "1"
-    NAUTILUS_EXTENSION_DIR "/etc/profiles/per-user/lunomeu/lib/nautilus/extensions-4"
 }
 
 // -------------------------------------------------------------------------
@@ -194,7 +193,6 @@ binds {
     MouseBack    { focus-column-left; }     
     MouseForward { focus-column-right; }    
 
-    MouseMiddle { toggle-overview; }
 
     // -- Screenshots --
     Mod+Y { spawn "sh" "-c" "grim -g \"$(slurp)\" - | wl-copy"; }

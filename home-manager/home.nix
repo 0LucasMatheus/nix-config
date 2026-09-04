@@ -16,8 +16,8 @@
   '';
 in {
   imports = [
-     inputs.zen-browser.homeModules.twilight
-     inputs.noctalia.homeModules.default
+    inputs.zen-browser.homeModules.twilight
+    inputs.noctalia.homeModules.default
   ];
 
   home = {
@@ -64,6 +64,46 @@ in {
     settings.default = ["kitty.desktop"];
   };
 
+  xdg.mimeApps = let
+    browser = "zen-twilight.desktop";
+    image = "imv.desktop";
+    video = "mpv.desktop";
+    filemanager = "org.gnome.Nautilus.desktop";
+  in {
+    enable = true;
+    defaultApplications = {
+      "x-scheme-handler/http" = browser;
+      "x-scheme-handler/https" = browser;
+      "x-scheme-handler/chrome" = browser;
+      "text/html" = browser;
+      "application/xhtml+xml" = browser;
+      "application/x-extension-htm" = browser;
+      "application/x-extension-html" = browser;
+      "application/x-extension-shtml" = browser;
+      "application/x-extension-xhtml" = browser;
+      "application/x-extension-xht" = browser;
+
+      "image/png" = image;
+      "image/jpeg" = image;
+      "image/gif" = image;
+      "image/webp" = image;
+      "image/bmp" = image;
+      "image/tiff" = image;
+      "image/svg+xml" = image;
+      "image/heif" = image;
+      "image/avif" = image;
+      "image/jxl" = image;
+
+      "video/mp4" = video;
+      "video/x-matroska" = video;
+      "video/webm" = video;
+      "video/quicktime" = video;
+      "video/x-msvideo" = video;
+
+      "inode/directory" = filemanager;
+    };
+  };
+
   xdg.desktopEntries.wl-mirror = {
     name = "wl-mirror";
     comment = "Espelha uma saída wayland para uma janela";
@@ -81,6 +121,9 @@ in {
       name = "Papirus-Dark";
       package = pkgs.papirus-icon-theme;
     };
+    # Desativa o "colar" do clique do meio (primary selection paste)
+    gtk3.extraConfig.gtk-enable-primary-paste = false;
+    gtk4.extraConfig.gtk-enable-primary-paste = false;
   };
 
   programs.kitty = {
@@ -96,24 +139,31 @@ in {
     '';
   };
 
-   programs.vscodium.enable = true;
+  programs.vscodium.enable = true;
 
-   programs.zen-browser = {
-     enable = true;
-     setAsDefaultBrowser = true;
-     profiles.default.settings = {
-       "browser.startup.page" = 1;
-       "browser.sessionstore.resume_from_crash" = false;
-     };
-   };
+  programs.zen-browser = {
+    enable = true;
+    setAsDefaultBrowser = true;
+    profiles.default.settings = {
+      "browser.startup.page" = 1;
+      "browser.sessionstore.resume_from_crash" = false;
+      # Clique do meio deixa de colar a primary selection (mantém autoscroll/pan)
+      "middlemouse.paste" = false;
+    };
+  };
 
-   programs.noctalia = {
-     enable = true;
-     systemd.enable = true;
-     settings = ./noctalia/settings.toml;
-   };
+  programs.noctalia = {
+    enable = true;
+    systemd.enable = true;
+    settings = ./noctalia/settings.toml;
+  };
 
   home.packages = with pkgs; [
+    nemo
+    jq
+    gh
+    beekeeper-studio
+    dbeaver-bin
     gimp-with-plugins
     gifski
     awww
@@ -126,7 +176,6 @@ in {
     btop
     nano
     nautilus
-    nautilus-python
     papirus-icon-theme
     imv
     mpv
@@ -166,8 +215,13 @@ in {
 
   xdg.configFile."niri/config.kdl".source = ./niri/config.kdl;
 
+
+  xdg.configFile."noctalia-hooks/vscode-vibrancy.sh".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/home-manager/noctalia/vscode-vibrancy.sh";
+  xdg.configFile."noctalia-hooks/vscode-vibrancy.tmpl".source = ./noctalia/vscode-vibrancy.tmpl;
+  xdg.configFile."noctalia-hooks/vibrancy-transparent.css".source = ./noctalia/vibrancy-transparent.css;
+
   home.file.".p10k.zsh".source = ./zsh/p10k.zsh;
-  xdg.dataFile."nautilus-python/extensions/admin.py".source = ./nautilus-admin.py;
 
   xdg.userDirs = {
     enable = true;
@@ -176,7 +230,6 @@ in {
 
   xdg.configFile."gtk-3.0/bookmarks".text = gtkBookmarks;
   xdg.configFile."gtk-4.0/bookmarks".text = gtkBookmarks;
-
 
   home.stateVersion = "26.05";
 }

@@ -158,6 +158,12 @@ wallpaper_scheme = "m3-tonal-spot"
     builtin_ids = [ "btop", "gtk3", "gtk4", "kcolorscheme", "kitty", "niri", "qt" ]
     community_ids = [ "vscode", "discord", "steam", "telegram" ]
 
+        [theme.templates.user.vscode_vibrancy]
+        enabled = true
+        input_path = "/home/lunomeu/.config/noctalia-hooks/vscode-vibrancy.tmpl"
+        output_path = "/home/lunomeu/.cache/noctalia/vscode-vibrancy.mode"
+        post_hook = "sh /home/lunomeu/.config/noctalia-hooks/vscode-vibrancy.sh {{ mode }}"
+
 [wallpaper]
 directory = "/home/lunomeu/Pictures/Wallpapers"
 

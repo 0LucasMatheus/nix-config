@@ -1,0 +1,26 @@
+/*
+ * Import do vscode-vibrancy-continued (vscode_vibrancy.imports).
+ *
+ * Faz SO o minimo: zera o fundo da raiz do workbench (a "tela" opaca que o
+ * VSCode pinta atras de tudo) pro wallpaper aparecer. Nao mexe em mais nada:
+ * o empilhamento natural de camadas do VSCode continua, e cada camada e
+ * controlada pelas variaveis a_* do vscode-vibrancy.sh (poe 00 numa camada
+ * que voce nao quer que "some" com a de tras).
+ *
+ * Mexeu aqui -> "Reload Vibrancy" 1x. Mexer nas a_* do .sh NAO precisa.
+ */
+html,
+body,
+.monaco-workbench,
+.monaco-workbench > .monaco-grid-view,
+.monaco-workbench > .monaco-grid-view > .monaco-grid-view {
+  background: transparent !important;
+}
+
+/* Modern UI (workbench.experimental.modernUI): os cards flutuantes repintam
+   opaco com !important e nao tem chave de cor propria — reafirma transparente */
+.monaco-workbench.floating-panels,
+.monaco-workbench.floating-panels > .monaco-grid-view,
+.monaco-workbench.floating-panels .monaco-grid-view > .monaco-grid-view {
+  background: transparent !important;
+}
