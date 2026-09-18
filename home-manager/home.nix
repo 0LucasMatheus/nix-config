@@ -139,7 +139,12 @@ in {
     '';
   };
 
-  programs.vscodium.enable = true;
+  programs.vscodium = {
+    enable = true;
+    profiles.default.extensions = [
+      pkgs.vscode-marketplace.continue.continue
+    ];
+  };
 
   programs.zen-browser = {
     enable = true;
@@ -203,6 +208,8 @@ in {
     satty
     bruno
     wl-mirror
+    losslesscut
+    qbittorrent
   ];
 
   home.pointerCursor = {

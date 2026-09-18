@@ -29,6 +29,11 @@
        inputs.home-manager.follows = "home-manager";
      };
 
+     nix-vscode-extensions = {
+       url = "github:nix-community/nix-vscode-extensions";
+       inputs.nixpkgs.follows = "nixpkgs";
+     };
+
   };
 
   outputs = {
@@ -40,6 +45,7 @@
      noctalia,
      noctalia-greeter,
      zen-browser,
+     nix-vscode-extensions,
     ...
   } @ inputs: let
     systems = ["x86_64-linux"];

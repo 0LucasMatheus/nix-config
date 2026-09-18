@@ -60,6 +60,12 @@
         group = "greeter";
         mode = "0750";
       }
+      {
+        directory = "/var/lib/ollama/models";
+        user = "ollama";
+        group = "ollama";
+        mode = "0755";
+      }
     ];
     users.lunomeu = {
       directories = [
@@ -86,6 +92,7 @@
         ".config/vesktop"
         ".vscode-oss"
         ".claude"
+        ".continue"
         ".config/nirimod"
         ".config/obs-studio"
         ".config/bruno"
@@ -106,7 +113,6 @@
         ".zsh_history"
         ".config/niri/noctalia.kdl"
         ".local/share/applications/code-vibrancy.desktop"
-        ".local/share/applications/codium.desktop"
         ".config/fastfetch/config.jsonc"
         ".local/share/user-places.xbel"
       ];

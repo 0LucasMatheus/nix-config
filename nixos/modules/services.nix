@@ -1,4 +1,4 @@
-{...}: {
+{lib, ...}: {
   networking.networkmanager.enable = true;
   hardware.bluetooth.enable = true;
   services.upower.enable = true;
@@ -19,6 +19,13 @@
 
   services.udisks2.enable = true;
   services.gvfs.enable = true;
+
+  services.ollama = {
+    enable = true;
+    user = "ollama";
+    group = "ollama";
+  };
+  systemd.services.ollama.serviceConfig.DynamicUser = lib.mkForce false;
 
   services.logind.settings.Login = {
     HandlePowerKey = "ignore";

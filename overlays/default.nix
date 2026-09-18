@@ -21,4 +21,9 @@
       config.allowUnfree = true;
     };
   };
+
+  vscode-extensions = final: _prev: {
+    vscode-marketplace =
+      inputs.nix-vscode-extensions.extensions.${final.stdenv.hostPlatform.system}.vscode-marketplace;
+  };
 }
