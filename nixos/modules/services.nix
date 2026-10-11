@@ -15,6 +15,8 @@
 
   services.cloudflare-warp.enable = true;
 
+  virtualisation.docker.enable = true;
+
   services.openssh.enable = false;
 
   services.udisks2.enable = true;

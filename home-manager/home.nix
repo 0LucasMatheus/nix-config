@@ -210,6 +210,7 @@ in {
     wl-mirror
     losslesscut
     qbittorrent
+    shotcut
   ];
 
   home.pointerCursor = {

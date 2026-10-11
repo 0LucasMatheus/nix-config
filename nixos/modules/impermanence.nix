@@ -53,6 +53,7 @@
       "/var/cache"
       "/var/db/sudo"
       "/var/lib/bluetooth"
+      "/var/lib/docker"
       "/etc/NetworkManager/system-connections"
       {
         directory = "/var/lib/noctalia-greeter";
