@@ -54,6 +54,7 @@
       "/var/db/sudo"
       "/var/lib/bluetooth"
       "/var/lib/docker"
+      "/var/lib/flatpak"
       "/etc/NetworkManager/system-connections"
       {
         directory = "/var/lib/noctalia-greeter";
@@ -97,10 +98,13 @@
         ".config/nirimod"
         ".config/obs-studio"
         ".config/bruno"
-        # cliente, login, biblioteca de jogos e prefixos do Proton
         ".local/share/Steam"
-        # symlinks e registry.vdf que apontam pro diretorio acima
         ".steam"
+        ".local/share/lutris"
+        ".config/lutris"
+        ".config/hydralauncher"
+        ".var/app"
+        "Games"
         ".local/state/noctalia"
         ".local/share/vscode-vibrancy"
         ".config/vscode-vibrancy-continued"
