@@ -40,7 +40,6 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.efi.efiSysMountPoint = "/boot";
 
-  # Desativa o swap automatico da particao nvme0n1p2 (systemd-gpt-auto-generator);
   # todos os filesystems ja sao declarados explicitamente.
   boot.kernelParams = [ "systemd.gpt_auto=0" "rd.systemd.gpt_auto=0" ];
 
@@ -59,7 +58,7 @@
   users.users.lunomeu = {
     initialHashedPassword = "$6$bh.JcP9f8I1.61fR$PRfOEOad0bvpjjm5E05SVRzac4wratdtGyipBQ6DsHDCIbFHnCVnlMwgeYgXaD7KpsF8AZCeVly/DFzVTvq890";
     isNormalUser = true;
-    extraGroups = ["wheel" "networkmanager" "video"];
+    extraGroups = ["wheel" "networkmanager" "video" "docker"];
     shell = pkgs.zsh;
   };
 
