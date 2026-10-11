@@ -97,6 +97,10 @@
         ".config/nirimod"
         ".config/obs-studio"
         ".config/bruno"
+        # cliente, login, biblioteca de jogos e prefixos do Proton
+        ".local/share/Steam"
+        # symlinks e registry.vdf que apontam pro diretorio acima
+        ".steam"
         ".local/state/noctalia"
         ".local/share/vscode-vibrancy"
         ".config/vscode-vibrancy-continued"

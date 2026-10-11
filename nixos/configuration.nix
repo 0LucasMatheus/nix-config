@@ -8,6 +8,7 @@
     ./modules/impermanence.nix
     ./modules/desktop.nix
     ./modules/services.nix
+    ./modules/gaming.nix
     ./modules/home-manager.nix
   ];
 
