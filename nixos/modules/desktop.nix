@@ -11,7 +11,7 @@
   ];
 
   environment.etc."xdg/menus/applications.menu".source = "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
-  services.udev.packages = with pkgs; [brightnessctl];
+  services.udev.packages = with pkgs; [brightnessctl platformio-core.udev];
 
   programs.niri = {
     enable = true;

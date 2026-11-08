@@ -198,7 +198,7 @@ in {
     fastfetch
     krabby
     devenv
-    anydesk
+    #anydesk
     fuzzel
     unstable.claude-code
     wl-clipboard
@@ -208,9 +208,9 @@ in {
     satty
     bruno
     wl-mirror
-    losslesscut
     qbittorrent
     shotcut
+    easyeffects
   ];
 
   home.pointerCursor = {

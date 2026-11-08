@@ -95,6 +95,7 @@
         ".vscode-oss"
         ".claude"
         ".continue"
+        ".platformio"
         ".config/nirimod"
         ".config/obs-studio"
         ".config/bruno"

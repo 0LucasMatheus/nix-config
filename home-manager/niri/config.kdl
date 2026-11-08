@@ -154,7 +154,7 @@ binds {
     Mod+X repeat=false { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
 
     // Fuzzel project picker: lists ~/Projects plus ~/nix, opens the pick in codium
-    Mod+P repeat=false { spawn "sh" "-c" "projects=\"$HOME/Projects\"; codium=\"$HOME/.local/share/vscode-vibrancy/current/bin/codium\"; sel=$( (find \"$projects\" -mindepth 1 -maxdepth 1 -type d -printf '%f\\n'; printf 'nix\\n') | sort | fuzzel --dmenu --prompt 'Projeto: '); [ -n \"$sel\" ] || exit 0; [ \"$sel\" = nix ] && path=\"$HOME/nix\" || path=\"$projects/$sel\"; \"$codium\" \"$path\""; }
+    Mod+P repeat=false { spawn "sh" "-c" "projects=\"$HOME/Projects\"; codium=\"$HOME/.local/share/vscode-vibrancy/current/bin/codium\"; sel=$( (find \"$projects\" -mindepth 1 -maxdepth 1 -type d -printf '%f\\n'; printf 'nix\\n') | sort | fuzzel --dmenu --prompt 'Projeto: '); [ -n \"$sel\" ] || exit 0; [ \"$sel\" = nix ] && path=\"$HOME/nix\" || path=\"$projects/$sel\"; \"$codium\" --version >/dev/null 2>&1 || codium=\"/etc/profiles/per-user/$USER/bin/codium\"; \"$codium\" \"$path\""; }
 
     // -- Window management --
     Mod+Q { close-window; }
