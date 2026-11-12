@@ -19,6 +19,9 @@
 
   services.openssh.enable = false;
 
+  services.tailscale.enable = true;
+  networking.firewall.trustedInterfaces = ["tailscale0"];
+
   services.udisks2.enable = true;
   services.gvfs.enable = true;
 

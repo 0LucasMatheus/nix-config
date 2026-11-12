@@ -8,7 +8,11 @@
   };
   autosuggestion.enable = true;
   syntaxHighlighting.enable = true;
-  historySubstringSearch.enable = true;
+  historySubstringSearch = {
+    enable = true;
+    searchUpKey = ["^[[A" "^[OA"];
+    searchDownKey = ["^[[B" "^[OB"];
+  };
   history = {
     size = 50000;
     save = 50000;
@@ -31,6 +35,7 @@
     '')
     (lib.mkOrder 560 ''
       zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+      HISTORY_SUBSTRING_SEARCH_ENSURE_UNIQUE=1
     '')
     (lib.mkOrder 1000 ''
       [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh

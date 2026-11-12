@@ -54,6 +54,7 @@
       "/var/db/sudo"
       "/var/lib/bluetooth"
       "/var/lib/docker"
+      "/var/lib/tailscale"
       "/var/lib/flatpak"
       "/etc/NetworkManager/system-connections"
       {
@@ -98,6 +99,7 @@
         ".platformio"
         ".config/nirimod"
         ".config/obs-studio"
+        ".config/sunshine"
         ".config/bruno"
         ".local/share/Steam"
         ".steam"
