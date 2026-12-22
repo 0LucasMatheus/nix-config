@@ -28,6 +28,8 @@
     settings = {
       experimental-features = "nix-command flakes";
       flake-registry = "";
+      extra-substituters = ["https://noctalia.cachix.org"];
+      extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
     };
     channel.enable = false;
     gc = {
@@ -43,6 +45,10 @@
 
   # todos os filesystems ja sao declarados explicitamente.
   boot.kernelParams = [ "systemd.gpt_auto=0" "rd.systemd.gpt_auto=0" ];
+  boot.kernelModules = [ "ntsync" ];
+  services.udev.extraRules = ''
+    KERNEL=="ntsync", MODE="0660", TAG+="uaccess"
+  '';
 
   # Swapfile de 16 GiB no subvolume btrfs @persist (nocow via btrfs mkswapfile).
   swapDevices = [

@@ -165,6 +165,8 @@ in {
 
   home.packages = with pkgs; [
     nemo
+    scrcpy
+    android-tools
     jq
     gh
     beekeeper-studio
@@ -176,6 +178,8 @@ in {
     chromium
     onlyoffice-desktopeditors
     vesktop
+    telegram-desktop
+    overskride
     obs-studio
     hyprpicker
     btop
@@ -198,7 +202,7 @@ in {
     fastfetch
     krabby
     devenv
-    #anydesk
+    anydesk
     fuzzel
     unstable.claude-code
     wl-clipboard

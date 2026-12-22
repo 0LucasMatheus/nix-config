@@ -29,6 +29,8 @@
        inputs.home-manager.follows = "home-manager";
      };
 
+     luciole.url = "github:noctalia-dev/luciole/cachix";
+
      nix-vscode-extensions = {
        url = "github:nix-community/nix-vscode-extensions";
        inputs.nixpkgs.follows = "nixpkgs";
@@ -65,6 +67,7 @@
           niri.nixosModules.niri
           noctalia.nixosModules.default
           noctalia-greeter.nixosModules.default
+          inputs.luciole.nixosModules.default
           home-manager.nixosModules.home-manager
         ];
       };

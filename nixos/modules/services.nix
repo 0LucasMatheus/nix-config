@@ -1,6 +1,14 @@
 {lib, ...}: {
   networking.networkmanager.enable = true;
-  hardware.bluetooth.enable = true;
+  hardware.bluetooth = {
+    enable = true;
+    settings.General = {
+      FastConnectable = true;
+      JustWorksRepairing = "always";
+      Privacy = "device";
+    };
+  };
+  services.blueman.enable = true;
   services.upower.enable = true;
   services.power-profiles-daemon.enable = true;
 
@@ -21,6 +29,9 @@
 
   services.tailscale.enable = true;
   networking.firewall.trustedInterfaces = ["tailscale0"];
+
+  # mosquitto do camus
+  networking.firewall.allowedTCPPorts = [1883];
 
   services.udisks2.enable = true;
   services.gvfs.enable = true;

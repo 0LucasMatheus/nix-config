@@ -13,6 +13,8 @@
   environment.etc."xdg/menus/applications.menu".source = "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
   services.udev.packages = with pkgs; [brightnessctl platformio-core.udev];
 
+  programs.luciole.enable = true;
+
   programs.niri = {
     enable = true;
     package = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.niri-unstable;

@@ -4,22 +4,19 @@ set -eu
 # ===========================================================================
 #  VSCodium segue o toggle claro/escuro do Noctalia.
 #
-#  A COR de cada area e sempre a do tema (editor.background do .json do tema).
-#  Voce so define a TRANSPARENCIA de cada parte, via alfa hex 00..ff:
-#
-#     00 = so o wallpaper      33 ~ 20%     80 = 50%
-#     b3 ~ 70%     e6 ~ 90%     ff = opaco (sem vibrancy)
-#
-#  O VSCode empilha camadas (ex: terminal DENTRO do painel): as opacidades
-#  se somam. Se voce NAO quer que uma parte "some" com a de tras, poe 00.
-#
 #  Aplicar: `noctalia msg templates-apply` (ou alternar claro/escuro).
 #  Nao precisa reload do Vibrancy pra mexer nisto.
 # ===========================================================================
 
 # --- tema por modo (nome como no seletor de temas do VSCodium) ---
-dark_theme="Catppuccin Mocha"
-light_theme="Catppuccin Latte"
+#dark_theme="Ravenwood Svartalfheim"
+#dark_theme="Ravenwood Vanaheim"
+#dark_theme="Ravenwood Jotunheim"
+dark_theme="NoctaliaTheme"
+
+
+#light_theme="Catppuccin Latte"
+light_theme="NoctaliaTheme"
 
 # --- transparencia por area  (2 colunas: nome  alfa) --------------------------
 alphas="

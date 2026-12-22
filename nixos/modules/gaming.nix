@@ -5,6 +5,8 @@
 
   programs.gamescope.enable = true;
 
+  hardware.xpadneo.enable = true;
+
   services.flatpak.enable = true;
 
   services.sunshine = {
