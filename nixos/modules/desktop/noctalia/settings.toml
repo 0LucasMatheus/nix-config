@@ -14,7 +14,7 @@ enabled = true
 order = [ "bar1", "bar2" ]
 
     [bar.bar1]
-    background_opacity = 0.59999998658895493
+    background_opacity = 0.5999999865889549
     center = [ "cat", "clock", "notifications" ]
     end = [ "media", "battery" ]
     font_weight = 400
@@ -24,7 +24,7 @@ order = [ "bar1", "bar2" ]
     thickness = 24
 
     [bar.bar2]
-    background_opacity = 0.59999998658895493
+    background_opacity = 0.5999999865889549
     center = [ "group:g2", "group:g3" ]
     enabled = true
     end = [ "tray", "launcher", "caffeine", "notes", "widget", "clipboard", "power_profile", "keyboard_layout" ]
@@ -33,7 +33,7 @@ order = [ "bar1", "bar2" ]
     position = "bottom"
     reserve_space = false
     smart_auto_hide = true
-    start = [ "network", "bluetooth", "brightness", "volume", "bar", "bar_2", "widget_2" ]
+    start = [ "network", "bluetooth", "brightness", "volume", "bar", "bar_2", "widget_2", "warp" ]
     thickness = 24
 
         [[bar.bar2.capsule_group]]
@@ -131,7 +131,7 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1" ]
     box_height = 196.0
     box_width = 810.0
     cx = 640.0
-    cy = 698.88885498046875
+    cy = 698.8888549804688
     output = "HDMI-A-1"
     placement_height = 800.0
     placement_width = 1280.0
@@ -186,15 +186,15 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1" ]
         show_weather = true
 
 [notification]
-background_opacity = 0.79999998211860657
+background_opacity = 0.7999999821186066
 history_retention_hours = 3
 layer = "overlay"
 offset_y = 3
 position = "top_left"
-scale = 0.85000000521540642
+scale = 0.8500000052154064
 
 [osd]
-background_opacity = 0.59999998658895493
+background_opacity = 0.5999999865889549
 orientation = "vertical"
 position_vertical = "center_left"
 scale = 0.7500000037252903
@@ -214,7 +214,8 @@ enabled = [
     "0lucasmatheus/awwwall",
     "noctalia/umbriel-companion",
     "ishan0121/wallpaper-deck",
-    "ashur-d/wallpaper-widget"
+    "ashur-d/wallpaper-widget",
+    "levi/warp"
 ]
 
     [[plugins.source]]
@@ -505,7 +506,7 @@ show_value = true
 [widget.keyboard_layout]
 capsule = true
 capsule_fill = "secondary"
-capsule_opacity = 0.20000000000000001
+capsule_opacity = 0.2
 color = "secondary"
 display = "short"
 
@@ -558,10 +559,13 @@ color = "secondary"
 [widget.wallpaper]
 color = "tertiary"
 
+[widget.warp]
+type = "levi/warp:warp"
+
 [widget.weather]
 capsule = true
 capsule_foreground = "primary"
-capsule_opacity = 0.40000000000000002
+capsule_opacity = 0.4
 
 [widget.widget]
 color = "primary"
