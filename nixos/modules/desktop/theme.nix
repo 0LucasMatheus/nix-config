@@ -19,6 +19,7 @@
     };
 
     home.pointerCursor = {
+      enable = true;
       package = pkgs.cartoonish-bold-cursor;
       name = "Cartoonish-Bold";
       size = 24;

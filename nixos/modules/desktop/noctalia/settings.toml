@@ -33,7 +33,7 @@ order = [ "bar1", "bar2" ]
     position = "bottom"
     reserve_space = false
     smart_auto_hide = true
-    start = [ "network", "bluetooth", "brightness", "volume", "bar" ]
+    start = [ "network", "bluetooth", "brightness", "volume", "bar", "bar_2", "widget_2" ]
     thickness = 24
 
         [[bar.bar2.capsule_group]]
@@ -208,7 +208,14 @@ panel_open_near_click = true
 panel_placement = "attached"
 
 [plugins]
-enabled = [ "noctalia/kaomoji", "noctalia/notes", "0lucasmatheus/awwwall", "noctalia/umbriel-companion" ]
+enabled = [
+    "noctalia/kaomoji",
+    "noctalia/notes",
+    "0lucasmatheus/awwwall",
+    "noctalia/umbriel-companion",
+    "ishan0121/wallpaper-deck",
+    "ashur-d/wallpaper-widget"
+]
 
     [[plugins.source]]
     kind = "git"
@@ -315,16 +322,16 @@ wallpaper_scheme = "vibrant"
 directory = "/home/lunomeu/Pictures/Wallpapers"
 
     [wallpaper.default]
-    path = "/home/lunomeu/Pictures/Wallpapers/camus.gif"
+    path = "/home/lunomeu/Pictures/Wallpapers/metroid1.gif"
 
     [wallpaper.last]
-    path = "/home/lunomeu/Pictures/Wallpapers/camus.gif"
+    path = "/home/lunomeu/Pictures/Wallpapers/metroid1.gif"
 
     [wallpaper.monitors.HDMI-A-1]
     path = "/home/lunomeu/Pictures/Wallpapers/camus.gif"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/lunomeu/Pictures/Wallpapers/camus.gif"
+    path = "/home/lunomeu/Pictures/Wallpapers/metroid1.gif"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -466,6 +473,9 @@ visualization = "none"
 [widget.bar]
 type = "noctalia/umbriel-companion:bar"
 
+[widget.bar_2]
+type = "ishan0121/wallpaper-deck:bar"
+
 [widget.battery]
 color = "primary"
 display_mode = "graphic"
@@ -556,6 +566,9 @@ capsule_opacity = 0.40000000000000002
 [widget.widget]
 color = "primary"
 type = "oldirtty/color_picker:widget"
+
+[widget.widget_2]
+type = "ashur-d/wallpaper-widget:widget"
 
 [widget.workspaces]
 empty_color = "tertiary"

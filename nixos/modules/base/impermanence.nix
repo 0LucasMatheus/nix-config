@@ -1,8 +1,6 @@
 {inputs, ...}: {
   imports = [inputs.impermanence.nixosModules.impermanence];
 
-  boot.initrd.systemd.enable = true;
-
   boot.initrd.systemd.services.rollback = {
     description = "Rollback btrfs @ para estado limpo";
     wantedBy = ["initrd.target"];

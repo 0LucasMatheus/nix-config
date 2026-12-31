@@ -2,8 +2,8 @@
   home-manager.users.lunomeu = {
     programs.git = {
       enable = true;
-      userName = "0LucasMatheus";
-      userEmail = "lucasmatheus5305@gmail.com";
+      settings.user.name = "0LucasMatheus";
+      settings.user.email = "lucasmatheus5305@gmail.com";
     };
 
     home.packages = [pkgs.gh];
