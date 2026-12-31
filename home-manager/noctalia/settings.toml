@@ -1,7 +1,14 @@
-config_version = 2
+config_version = 20
+
+[accessibility]
+ui_scale = 1.1000000089406967
 
 [audio]
 enable_overdrive = true
+enable_sounds = false
+
+[backdrop]
+enabled = true
 
 [bar]
 order = [ "bar1", "bar2" ]
@@ -13,12 +20,12 @@ order = [ "bar1", "bar2" ]
     font_weight = 400
     margin_ends = 400
     panel_overlap = 0
-    start = [ "wallpaper", "workspaces" ]
+    start = [ "wallpaper", "toggle", "workspaces" ]
     thickness = 24
 
     [bar.bar2]
     background_opacity = 0.59999998658895493
-    center = [ "group:g1", "group:g2", "group:g3", "group:g4" ]
+    center = [ "group:g2", "group:g3" ]
     enabled = true
     end = [ "tray", "launcher", "caffeine", "notes", "widget", "clipboard", "power_profile", "keyboard_layout" ]
     layer = "overlay"
@@ -26,26 +33,24 @@ order = [ "bar1", "bar2" ]
     position = "bottom"
     reserve_space = false
     smart_auto_hide = true
-    start = [ "network", "bluetooth", "brightness", "volume", "weather" ]
+    start = [ "network", "bluetooth", "brightness", "volume", "bar" ]
     thickness = 24
 
         [[bar.bar2.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
         enabled = true
         fill = "secondary"
         id = "g2"
-        members = [ "cpu", "temp" ]
+        members = [ "cpu", "temp", "GPU" ]
         opacity = 0.20000000298023224
         padding = 6.0
 
         [[bar.bar2.capsule_group]]
-        enabled = true
-        fill = "tertiary"
-        id = "g1"
-        members = [ "network_rx", "network_tx" ]
-        opacity = 0.20000000298023224
-        padding = 6.0
-
-        [[bar.bar2.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
         enabled = true
         fill = "tertiary"
         id = "g3"
@@ -53,16 +58,26 @@ order = [ "bar1", "bar2" ]
         opacity = 0.20000000298023224
         padding = 6.0
 
-        [[bar.bar2.capsule_group]]
-        enabled = false
-        fill = "primary"
-        id = "g4"
-        members = [ "GPU", "GPU_TEMP", "GPU_VRAM" ]
-        opacity = 0.20000000298023224
-        padding = 6.0
-
 [battery]
 warning_threshold = 15
+
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "caffeine"
+
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "wallpaper"
 
 [desktop_widgets]
 schema_version = 2
@@ -75,42 +90,108 @@ widget_order = []
 
     [desktop_widgets.widget]
 
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+pre_action_fade_seconds = 9
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 300.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "suspend"
+    enabled = false
+    lock_before_suspend = false
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    locked_timeout = 60.0
+    timeout = 360.0
+
 [location]
 auto_locate = true
 
+[lockscreen]
+blur_intensity = 0.29999999329447746
+
 [lockscreen_widgets]
+enabled = true
 schema_version = 2
-widget_order = [ "lockscreen-login-box@eDP-1" ]
+widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1" ]
 
     [lockscreen_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
 
-    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
-    box_height = 70.0
-    box_width = 400.0
-    cx = 768.0
-    cy = 841.0
-    output = "eDP-1"
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 640.0
+    cy = 698.88885498046875
+    output = "HDMI-A-1"
+    placement_height = 800.0
+    placement_width = 1280.0
     rotation = 0.0
     type = "login_box"
 
-        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
         input_opacity = 1.0
         input_radius = 6.0
+        layout = "regular"
         show_caps_lock = true
         show_keyboard_layout = true
         show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 768.0
+    cy = 841.0
+    output = "eDP-1"
+    placement_height = 960.0
+    placement_width = 1536.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
 [notification]
 background_opacity = 0.79999998211860657
+history_retention_hours = 3
 layer = "overlay"
-offset_y = 0
+offset_y = 3
+position = "top_left"
+scale = 0.85000000521540642
 
 [osd]
 background_opacity = 0.59999998658895493
@@ -118,21 +199,44 @@ orientation = "vertical"
 position_vertical = "center_left"
 scale = 0.7500000037252903
 
+[plugin_settings."0lucasmatheus/awwwall"]
+transition_duration = 1
+transition_type = "random"
+
 [plugin_settings."oldirtty/color_picker"]
 panel_open_near_click = true
 panel_placement = "attached"
 
 [plugins]
-enabled = [ "dotnetrob/cat", "oldirtty/color_picker", "noctalia/kaomoji", "noctalia/notes" ]
+enabled = [ "noctalia/kaomoji", "noctalia/notes", "0lucasmatheus/awwwall", "noctalia/umbriel-companion" ]
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/official-plugins"
+    name = "official"
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/community-plugins"
+    name = "community"
 
 [shell]
+app_icon_color = "primary"
 clipboard_history_max_entries = 30
+font_family = "DepartureMono Nerd Font"
+launch_apps_as_systemd_services = true
+niri_overview_type_to_launch_enabled = true
 password_style = "random"
 polkit_agent = true
 screen_time_enabled = true
+umbriel_audio_provider_enabled = true
+
+    [shell.keyboard_layout.custom_labels]
+    "Portuguese (Brazil)" = "BR"
 
     [shell.launcher]
     app_grid = true
+    width = 640
 
     [shell.panel]
     clipboard_placement = "attached"
@@ -145,18 +249,61 @@ screen_time_enabled = true
     [shell.screen_corners]
     enabled = true
 
-    [shell.keyboard_layout.custom_labels]
-    "Portuguese (Brazil)" = "BR"
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "logout"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "2"
+    variant = "outline"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 3.0
+    enabled = true
+    shortcut = "4"
+    variant = "primary"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 3.0
+    enabled = true
+    shortcut = "5"
+    variant = "destructive"
+
+    [[shell.session.actions]]
+    action = "command"
+    command = "sudo systemctl hibernate"
+    countdown_seconds = 3.0
+    enabled = true
+    glyph = "zzz"
+    label = "Hibernate"
+    shortcut = "6"
+    variant = "primary"
 
 [theme]
-builtin = "Noctalia"
-community_palette = "Oxocarbon"
+builtin = "Ayu"
+community_palette = "ADW-green"
 mode = "dark"
-wallpaper_scheme = "m3-tonal-spot"
+source = "wallpaper"
+wallpaper_scheme = "vibrant"
 
     [theme.templates]
-    builtin_ids = [ "btop", "gtk3", "gtk4", "kcolorscheme", "kitty", "niri", "qt" ]
-    community_ids = [ "vscode", "discord", "steam", "telegram" ]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "kcolorscheme", "kitty", "qt", "umbriel" ]
+    community_ids = [ "discord", "vscode", "fuzzel", "papirus-icons" ]
 
         [theme.templates.user.vscode_vibrancy]
         enabled = true
@@ -168,13 +315,130 @@ wallpaper_scheme = "m3-tonal-spot"
 directory = "/home/lunomeu/Pictures/Wallpapers"
 
     [wallpaper.default]
-    path = "/home/lunomeu/Pictures/Wallpapers/shadowshouse1.jpg"
+    path = "/home/lunomeu/Pictures/Wallpapers/camus.gif"
 
     [wallpaper.last]
-    path = "/home/lunomeu/Pictures/Wallpapers/shadowshouse1.jpg"
+    path = "/home/lunomeu/Pictures/Wallpapers/camus.gif"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/lunomeu/Pictures/Wallpapers/camus.gif"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/lunomeu/Pictures/Wallpapers/shadowshouse1.jpg"
+    path = "/home/lunomeu/Pictures/Wallpapers/camus.gif"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/lunomeu/Pictures/Wallpapers/hornet.gif"
+    theme_mode = "light"
+    wallpaper_scheme = "soft"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/lunomeu/Pictures/Wallpapers/pokemon.gif"
+    theme_mode = "dark"
+    wallpaper_scheme = "soft"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/lunomeu/Pictures/Wallpapers/hollow.gif"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-content"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/lunomeu/Pictures/Wallpapers/madeline.gif"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-tonal-spot"
+
+    [[wallpaper.favorite]]
+    builtin_palette = "Ayu"
+    palette_source = "builtin"
+    path = "/home/lunomeu/Pictures/Wallpapers/shadowshouse.gif"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/lunomeu/Pictures/Wallpapers/totoro.gif"
+    theme_mode = "dark"
+    wallpaper_scheme = "faithful"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/lunomeu/Pictures/Wallpapers/madeinabyss.gif"
+    theme_mode = "light"
+    wallpaper_scheme = "m3-tonal-spot"
+
+    [[wallpaper.favorite]]
+    builtin_palette = "Ayu"
+    palette_source = "builtin"
+    path = "/home/lunomeu/Pictures/Wallpapers/chainsaw.gif"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/lunomeu/Pictures/Wallpapers/metroid1.gif"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-content"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/lunomeu/Pictures/Wallpapers/one-piece-poster-5120x2880-16685.jpg"
+    theme_mode = "light"
+    wallpaper_scheme = "m3-content"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/lunomeu/Pictures/Wallpapers/camus.gif"
+    theme_mode = "dark"
+    wallpaper_scheme = "soft"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/lunomeu/Pictures/Wallpapers/mine.gif"
+    theme_mode = "dark"
+    wallpaper_scheme = "soft"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/lunomeu/Pictures/Wallpapers/hornet2.gif"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/lunomeu/Pictures/Wallpapers/hollow2.gif"
+    theme_mode = "dark"
+    wallpaper_scheme = "soft"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/lunomeu/Pictures/Wallpapers/at1.jpg"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-content"
+
+    [[wallpaper.favorite]]
+    builtin_palette = "Ayu"
+    palette_source = "builtin"
+    path = "/home/lunomeu/Pictures/Wallpapers/astrid2.jpg"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/lunomeu/Pictures/Wallpapers/otgw2.jpeg"
+    theme_mode = "dark"
+    wallpaper_scheme = "vibrant"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/lunomeu/Pictures/Wallpapers/otgw1.jpg"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-content"
+
+    [[wallpaper.favorite]]
+    builtin_palette = "Ayu"
+    palette_source = "builtin"
+    path = "/home/lunomeu/Pictures/Wallpapers/otgw3.jpg"
+    theme_mode = "dark"
 
 [weather]
 refresh_minutes = 120
@@ -193,10 +457,14 @@ stat = "gpu_vram"
 type = "sysmon"
 
 [widget.SWAP]
-show_value = true
 glyph = "arrows-exchange"
+show_value = true
 stat = "swap_pct"
 type = "sysmon"
+visualization = "none"
+
+[widget.bar]
+type = "noctalia/umbriel-companion:bar"
 
 [widget.battery]
 color = "primary"
@@ -231,7 +499,6 @@ capsule_opacity = 0.20000000000000001
 color = "secondary"
 display = "short"
 
-
 [widget.launcher]
 color = "secondary"
 
@@ -239,6 +506,7 @@ color = "secondary"
 art_size = 25
 color = "tertiary"
 max_length = 200
+title_scroll = "always"
 
 [widget.network]
 color = "primary"
@@ -252,6 +520,7 @@ show_value = true
 show_value = true
 
 [widget.notes]
+color = "secondary"
 type = "noctalia/notes:notes"
 
 [widget.notifications]
@@ -270,6 +539,9 @@ stat = "swap_pct"
 [widget.temp]
 show_value = true
 
+[widget.toggle]
+type = "0lucasmatheus/awwwall:toggle"
+
 [widget.volume]
 color = "secondary"
 
@@ -282,6 +554,7 @@ capsule_foreground = "primary"
 capsule_opacity = 0.40000000000000002
 
 [widget.widget]
+color = "primary"
 type = "oldirtty/color_picker:widget"
 
 [widget.workspaces]

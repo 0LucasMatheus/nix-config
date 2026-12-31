@@ -68,7 +68,7 @@ in {
     browser = "zen-twilight.desktop";
     image = "imv.desktop";
     video = "mpv.desktop";
-    filemanager = "org.gnome.Nautilus.desktop";
+    filemanager = "dev.noctalia.luciole.desktop";
   in {
     enable = true;
     defaultApplications = {
@@ -104,15 +104,6 @@ in {
     };
   };
 
-  xdg.desktopEntries.wl-mirror = {
-    name = "wl-mirror";
-    comment = "Espelha uma saída wayland para uma janela";
-    settings.Keywords = "Espelho;Saida;Mirror;";
-    type = "Application";
-    icon = "utilities-terminal";
-    exec = "bash -c \"wl-mirror \\$(niri msg outputs | grep '^Output' | cut -d'(' -f 2 | cut -d')' -f 1 | fuzzel --dmenu)\"";
-  };
-
   gtk = {
     enable = true;
     font.name = "DepartureMono Nerd Font";
@@ -135,7 +126,7 @@ in {
       background_opacity = "0.85";
     };
     extraConfig = ''
-      include themes/noctalia.conf
+      globinclude themes/noctalia.conf
     '';
   };
 
@@ -160,11 +151,9 @@ in {
   programs.noctalia = {
     enable = true;
     systemd.enable = true;
-    settings = ./noctalia/settings.toml;
   };
 
   home.packages = with pkgs; [
-    nemo
     scrcpy
     android-tools
     jq
@@ -184,7 +173,6 @@ in {
     hyprpicker
     btop
     nano
-    nautilus
     papirus-icon-theme
     imv
     mpv
@@ -225,8 +213,13 @@ in {
     x11.enable = true;
   };
 
-  xdg.configFile."niri/config.kdl".source = ./niri/config.kdl;
+  xdg.configFile."umbriel/config.toml".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/home-manager/umbriel/config.toml";
 
+  xdg.stateFile."noctalia/settings.toml" = {
+    force = true;
+    source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/home-manager/noctalia/settings.toml";
+  };
 
   xdg.configFile."noctalia-hooks/vscode-vibrancy.sh".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/home-manager/noctalia/vscode-vibrancy.sh";

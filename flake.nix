@@ -1,5 +1,5 @@
 {
-  description = "NixOS - niri + noctalia + impermanencia total (btrfs)";
+  description = "NixOS - umbriel + noctalia + impermanencia total (btrfs)";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
@@ -10,8 +10,15 @@
 
     impermanence.url = "github:nix-community/impermanence";
 
-     niri.url = "github:sodiboo/niri-flake";
-     niri.inputs.nixpkgs.follows = "nixpkgs";
+     zen-browser = {
+       url = "github:0xc000022070/zen-browser-flake";
+       inputs.nixpkgs.follows = "nixpkgs-unstable";
+       inputs.home-manager.follows = "home-manager";
+     };
+
+     luciole.url = "github:noctalia-dev/luciole/cachix";
+
+     umbriel.url = "github:noctalia-dev/umbriel";
 
      noctalia = {
        url = "github:noctalia-dev/noctalia";
@@ -22,14 +29,6 @@
        url = "github:noctalia-dev/noctalia-greeter";
        inputs.nixpkgs.follows = "nixpkgs";
      };
-
-     zen-browser = {
-       url = "github:0xc000022070/zen-browser-flake";
-       inputs.nixpkgs.follows = "nixpkgs-unstable";
-       inputs.home-manager.follows = "home-manager";
-     };
-
-     luciole.url = "github:noctalia-dev/luciole/cachix";
 
      nix-vscode-extensions = {
        url = "github:nix-community/nix-vscode-extensions";
@@ -43,9 +42,6 @@
     nixpkgs,
     home-manager,
     impermanence,
-     niri,
-     noctalia,
-     noctalia-greeter,
      zen-browser,
      nix-vscode-extensions,
     ...
@@ -64,10 +60,10 @@
         modules = [
           ./nixos/configuration.nix
           impermanence.nixosModules.impermanence
-          niri.nixosModules.niri
-          noctalia.nixosModules.default
-          noctalia-greeter.nixosModules.default
           inputs.luciole.nixosModules.default
+          inputs.umbriel.nixosModules.default
+          inputs.noctalia.nixosModules.default
+          inputs.noctalia-greeter.nixosModules.default
           home-manager.nixosModules.home-manager
         ];
       };

@@ -1,0 +1,162 @@
+[include]
+files = []
+
+[include.optional]
+files = ["noctalia.toml"]
+
+[general]
+show_cheatsheet = false
+
+[environment]
+NIXOS_OZONE_WL = "1"
+
+[output.eDP-1]
+mode = "1920x1200@59.999"
+scale = 1.25
+position = [0, 0]
+
+[input.keyboard]
+layout = "br,us"
+variant = "abnt2,"
+options = "compose:ralt"
+numlock_toggle = true
+
+[input.focus]
+follows_mouse = "sloppy"
+
+[input.cursor]
+theme = "Cartoonish-Bold"
+size = 24
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+scroll_factor = 0.5
+
+[appearance]
+border_width = 3
+corner_radius = 20
+
+[appearance.blur]
+enabled = true
+passes = 2
+
+[layout]
+gap = 6
+extent_presets = [0.333, 0.5, 0.667]
+
+[keybinds]
+"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+B" = { action = "spawn zen-twilight", repeat = false }
+"Mod+apostrophe" = { action = "spawn sh -c 'kitty --directory \"$HOME/nix\"'", repeat = false }
+"Mod+X" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+P" = { action = "spawn sh -c 'projects=\"$HOME/Projects\"; codium=\"$HOME/.local/share/vscode-vibrancy/current/bin/codium\"; sel=$( (find \"$projects\" -mindepth 1 -maxdepth 1 -type d -printf \"%f\\n\"; printf \"nix\\n\") | sort | fuzzel --dmenu --prompt \"Projeto: \"); [ -n \"$sel\" ] || exit 0; [ \"$sel\" = nix ] && path=\"$HOME/nix\" || path=\"$projects/$sel\"; \"$codium\" --version >/dev/null 2>&1 || codium=\"/etc/profiles/per-user/$USER/bin/codium\"; \"$codium\" \"$path\"'", repeat = false }
+
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Space" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Alt+Space" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Minus" = "window-modify-primary-extent -0.02"
+"Mod+Equal" = "window-modify-primary-extent +0.02"
+"Alt+Tab" = "window-switcher-hold"
+"Alt+Shift+Tab" = "window-switcher-hold reverse"
+
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "window-focus-up"
+"Mod+Down" = "window-focus-down"
+
+"Mod+Alt+Left" = "column-move-left"
+"Mod+Alt+Right" = "column-move-right"
+"Mod+Alt+Up" = "window-move-up"
+"Mod+Alt+Down" = "window-move-down"
+
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Shift+WheelDown" = { action = "window-move-to-workspace-next", cooldown_ms = 150 }
+"Mod+Shift+WheelUp" = { action = "window-move-to-workspace-previous", cooldown_ms = 150 }
+
+"Mod+Y" = { action = "spawn sh -c 'grim -g \"$(slurp)\" - | wl-copy'", repeat = false }
+"Mod+Shift+Y" = { action = "spawn sh -c 'file=\"$HOME/Pictures/Screenshots/Screenshot from $(date +%Y-%m-%d_%H-%M-%S).png\"; grim -g \"$(slurp)\" - | tee \"$file\" | wl-copy'", repeat = false }
+"Mod+Alt+Y" = { action = "spawn sh -c 'grim -g \"$(slurp)\" - | satty -f - --copy-command wl-copy --actions-on-enter=save-to-clipboard,exit'", repeat = false }
+"Mod+Shift+Alt+Y" = { action = "spawn sh -c 'file=\"$HOME/Pictures/Screenshots/Screenshot from $(date +%Y-%m-%d_%H-%M-%S).png\"; grim -g \"$(slurp)\" - | satty -f - --copy-command wl-copy -o \"$file\" --actions-on-enter=save-to-clipboard,save-to-file,exit'", repeat = false }
+"Shift+Print" = { action = "screenshot-all", repeat = false }
+"Print" = { action = "screenshot-window", repeat = false }
+
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+"Mod+Ctrl+L" = { action = "session-lock", repeat = false }
+"Mod+Shift+E" = "session-quit"
+
+[[window_rule]]
+blur = true
+
+[[window_rule]]
+match.app_id = "^kitty$"
+default_scrolling_extent = 0.33333
+
+[[window_rule]]
+match.app_id = "^zen-twilight$"
+default_scrolling_extent = 1.0
+
+[[window_rule]]
+match.app_id = "^codium$"
+default_scrolling_extent = 1.0
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"

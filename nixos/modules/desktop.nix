@@ -1,10 +1,7 @@
-{
-  inputs,
-  pkgs,
-  ...
-}: {
+{pkgs, ...}: {
   environment.systemPackages = with pkgs; [
     brightnessctl
+    cartoonish-bold-cursor
     kdePackages.breeze
     kdePackages.qtsvg
     cloudflare-warp
@@ -15,28 +12,30 @@
 
   programs.luciole.enable = true;
 
-  programs.niri = {
-    enable = true;
-    package = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.niri-unstable;
-  };
+  programs.umbriel.enable = true;
+
   programs.noctalia = {
     enable = true;
     recommendedServices.enable = true;
   };
 
-  # o niri-flake liga um agent de polkit generico (KDE) por padrao;
-  # desliga pra deixar o agent personalizado do noctalia registrar sozinho
-  systemd.user.services.niri-flake-polkit.enable = false;
+  services.gnome.gnome-keyring.enable = true;
 
   ## inicializador de sessao
-  programs.noctalia-greeter = {
+  services.displayManager.defaultSession = "umbriel";
+
+  services.displayManager.noctalia-greeter = {
     enable = true;
     settings = {
-      session.default = "niri";
+      session.default = "umbriel";
       cursor = {
-        theme = "breeze_cursors";
+        theme = "Cartoonish-Bold";
         size = 24;
-        path = "${pkgs.kdePackages.breeze}/share/icons";
+        path = "${pkgs.cartoonish-bold-cursor}/share/icons";
+      };
+      keyboard = {
+        layout = "br";
+        variant = "abnt2";
       };
     };
   };
