@@ -25,7 +25,7 @@ check:
 	nix flake check
 
 fmt:
-	nix fmt
+	nix fmt .
 
 gc:
 	sudo nix-collect-garbage --delete-older-than 7d
